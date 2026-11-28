@@ -207,6 +207,9 @@ class _MasterGamePageState extends State<MasterGamePage> {
   Widget _buildCardInputWidgets(GameBloc gameBloc) {
     final expectedCount =
         gameBloc.cardsToClick * (gameBloc.gameData.totalPlayers - 1);
+    final exampleHint = gameBloc.cardsToClick == 2
+        ? 'es: 11.22.104.35.7.89'
+        : 'es: 11.22.104';
     return Form(
       key: _formKey,
       child: Column(
@@ -214,7 +217,7 @@ class _MasterGamePageState extends State<MasterGamePage> {
         children: [
           _buildSubTitle('Inserisci i numeri delle carte:', fontSize: 22),
           _buildSubTitle(
-            'es: 11.22.104',
+            exampleHint,
             fontSize: 18,
             verticalPadding: 2,
             info: cardsIdInput,

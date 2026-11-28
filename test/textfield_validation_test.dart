@@ -331,5 +331,47 @@ void main() {
     expect(phone.formToButtonGap, greaterThan(phone.cardToFormGap));
     expect(tablet.formToButtonGap, greaterThan(tablet.cardToFormGap));
     expect(find.byType(CustomTextField), findsOneWidget);
+    expect(find.text('es: 11.22.104'), findsOneWidget);
+  });
+
+  testWidgets('MasterGamePage shows 6-number example when question requires 2 answers',
+      (tester) async {
+    final repo = GameRepositoryImpl(
+      randQuestionsSource: RandomQuestionsSource(
+        seed: 123,
+        questionList: QuestionListModel(
+          questions: [
+            const QuestionModel(
+              id: 0,
+              text: 'Domanda ________ e ________.',
+              answerNeeded: 2,
+            ),
+          ],
+        ),
+      ),
+      randAnswersSource:
+          RandomAnswersSource(seed: 123, answerList: makeAnswers()),
+    );
+    final gameBloc = GameBloc(
+      retriveAnswers: RetriveAnswers(gameRepository: repo),
+      drawNextQuestion: DrawNextQuestion(gameRepository: repo),
+      drawNextAnswer: DrawNextAnswer(gameRepository: repo),
+      playerNumber: 1,
+      totalPlayers: 3,
+    );
+    addTearDown(gameBloc.close);
+
+    gameBloc.add(const StartRound(isMaster: true));
+    await expectLater(gameBloc.stream, emits(isA<RoundReady>()));
+
+    await tester.pumpWidget(
+      BlocProvider.value(
+        value: gameBloc,
+        child: const MaterialApp(home: MasterGamePage()),
+      ),
+    );
+
+    expect(find.text('es: 11.22.104.35.7.89'), findsOneWidget);
+    expect(find.text('es: 11.22.104'), findsNothing);
   });
 }
