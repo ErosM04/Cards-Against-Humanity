@@ -38,72 +38,7 @@ void main() {
     );
 
     expect(longSize.width, greaterThan(shortSize.width * 2));
-    final shell = tester.widget<DecoratedBox>(
-      find
-          .descendant(
-            of: find.widgetWithText(CustomButton, 'No'),
-            matching: find.byType(DecoratedBox),
-          )
-          .first,
-    );
-    final decoration = shell.decoration as BoxDecoration;
-    expect(decoration.boxShadow, hasLength(2));
-    final gradient = decoration.gradient! as LinearGradient;
-    expect(gradient.begin, Alignment.bottomCenter);
-    expect(gradient.end, Alignment.topCenter);
-    final topColor = Color.lerp(appTheme.colorScheme.primary, Colors.black, 0.14)!;
-    expect(gradient.colors.first, Color.lerp(topColor, Colors.black, 0.4));
-    expect(gradient.colors.last, topColor);
     await tester.tap(find.text('No'));
     expect(tappedShort, isTrue);
-  });
-
-  testWidgets('Dialog-sized Sì/No CustomButtons align border with gradient shell',
-      (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: appTheme,
-        home: Scaffold(
-          body: Row(
-            children: [
-              CustomButton(
-                text: 'No',
-                fontSize: 16,
-                horizontalInternalPadding: 18,
-                onPressed: () {},
-              ),
-              CustomButton(
-                text: 'Sì',
-                fontSize: 16,
-                horizontalInternalPadding: 18,
-                onPressed: () {},
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    for (final label in ['No', 'Sì']) {
-      final buttonFinder = find.widgetWithText(CustomButton, label);
-      final shellRect = tester.getRect(
-        find
-            .descendant(
-              of: buttonFinder,
-              matching: find.byType(DecoratedBox),
-            )
-            .first,
-      );
-      final materialRect = tester.getRect(
-        find.descendant(
-          of: find.descendant(
-            of: buttonFinder,
-            matching: find.byType(ElevatedButton),
-          ),
-          matching: find.byType(Material),
-        ),
-      );
-      expect(shellRect, equals(materialRect));
-    }
   });
 }

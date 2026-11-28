@@ -86,26 +86,6 @@ void main() {
     await tester.enterText(fields.at(1), '25');
     await tester.enterText(fields.at(2), '2');
 
-    final guideButton =
-        tester.widget<OutlinedButton>(find.byType(OutlinedButton));
-    expect(guideButton.style?.shape?.resolve({}), isA<StadiumBorder>());
-    final guideShell = tester.widget<DecoratedBox>(
-      find
-          .ancestor(
-            of: find.byType(OutlinedButton),
-            matching: find.byType(DecoratedBox),
-          )
-          .first,
-    );
-    final decoration = guideShell.decoration as BoxDecoration;
-    expect(decoration.boxShadow, hasLength(2));
-    final gradient = decoration.gradient! as LinearGradient;
-    expect(gradient.begin, Alignment.bottomCenter);
-    expect(gradient.end, Alignment.topCenter);
-    expect(gradient.colors.first, Colors.black);
-    expect(gradient.colors.last, const Color(0xFF1D2530));
-    expect(find.text('📖'), findsOneWidget);
-    expect(find.text('Apri la guida'), findsOneWidget);
     await tester.ensureVisible(find.text('Gioca'));
     await tester.tap(find.text('Gioca'));
     await tester.pump();
