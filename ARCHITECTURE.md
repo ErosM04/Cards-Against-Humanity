@@ -4,6 +4,39 @@ This document serves as the architectural reference and onboarding guide for dev
 
 ---
 
+## Index
+
+1. [Game Overview & Mechanics](#1-game-overview--mechanics)
+   1. [Core Concept: Offline Synchronized Multiplayer](#11-core-concept-offline-synchronized-multiplayer)
+   2. [PRNG Synchronization Protocol](#12-prng-synchronization-protocol)
+   3. [Turn Structure & Roles](#13-turn-structure--roles)
+2. [Target Architecture: BLoC & Clean Architecture](#2-target-architecture-bloc--clean-architecture)
+   1. [Layer Principles](#layer-principles)
+   2. [S.O.L.I.D. Principles in Code Structure](#solid-principles-in-code-structure)
+3. [Directory & File Scheme (`lib/`)](#3-directory--file-scheme-lib)
+4. [File-by-File Responsibility Breakdown](#4-file-by-file-responsibility-breakdown)
+   1. [Root Directory](#root-directory)
+   2. [Core Layer (`lib/core/`)](#core-layer-libcore)
+      1. [Entities (`lib/core/entities/data/`)](#entities-libcoreentitiesdata)
+      2. [Shared Models (`lib/core/models/`)](#shared-models-libcoremodels)
+      3. [Error Handling (`lib/core/errors/`)](#error-handling-libcoreerrors)
+      4. [Theme & Widgets (`lib/core/theme/`, `lib/core/widgets/`)](#theme--widgets-libcoretheme-libcorewidgets)
+      5. [Use Cases Abstraction (`lib/core/usecases/`)](#use-cases-abstraction-libcoreusecases)
+   3. [Feature 1: Load (`lib/features/load/`)](#feature-1-load-libfeaturesload)
+      1. [Data Layer](#data-layer)
+      2. [Domain Layer](#domain-layer)
+      3. [Presentation Layer](#presentation-layer)
+   4. [Feature 2: Game (`lib/features/game/`)](#feature-2-game-libfeaturesgame)
+      1. [Data Layer](#data-layer-1)
+      2. [Domain Layer](#domain-layer-1)
+      3. [Presentation Layer](#presentation-layer-1)
+   5. [Feature 3: Update (`lib/features/update/`)](#feature-3-update-libfeaturesupdate)
+      1. [Data Layer](#data-layer-2)
+      2. [Domain Layer](#domain-layer-2)
+      3. [Presentation Layer](#presentation-layer-2)
+
+---
+
 ## 1. Game Overview & Mechanics
 
 ### 1.1 Core Concept: Offline Synchronized Multiplayer
