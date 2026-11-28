@@ -16,6 +16,7 @@ import 'package:cards_against_humanity/features/update/presentation/widgets/upda
 import 'package:cards_against_humanity/features/load/presentation/widgets/guide_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Initial screen for configuring match parameters and launching a game.
 class StartPage extends StatefulWidget {
@@ -264,6 +265,13 @@ class _StartPageState extends State<StartPage> {
     if (!formKey.currentState!.validate()) return;
 
     final seed = _tryParseText(seedController.text)!;
+    if (seed == 104) {
+      launchUrl(
+        Uri.parse(
+          'https://it.wikipedia.org/wiki/Legge_5_febbraio_1992,_n._104',
+        ),
+      );
+    }
     final playerAmount = _tryParseText(playerAmountController.text)!;
     final playerNumber = _tryParseText(playerNumberController.text)!;
 
