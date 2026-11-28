@@ -205,8 +205,10 @@ lib/
     │       │   ├── load_bloc.dart
     │       │   ├── load_event.dart
     │       │   └── load_state.dart
-    │       └── page/
-    │           └── start_page.dart
+    │       ├── page/
+    │       │   └── start_page.dart
+    │       └── widgets/
+    │           └── guide_button.dart
     │
     ├── game/
     │   ├── data/
@@ -305,7 +307,7 @@ lib/
 #### Theme & Widgets (`lib/core/theme/`, `lib/core/widgets/`)
 - [theme.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/theme/theme.dart): App dark theme styling with orange color accents (`ColorScheme.dark`), transparent app bar, and rounded button themes using `material_ui`.
 - [appbar.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/appbar.dart): `CustomAppBar` lightweight `StatelessWidget` implementing `PreferredSizeWidget` displaying app title and dynamic score/rounds counter.
-- [button.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/button.dart): `CustomButton` styled `ElevatedButton` wrapper with typed `VoidCallback onPressed` and preset typography and padding.
+- [button.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/button.dart): Shared `detachedGradientDecoration` helper and `CustomButton` elevated button wrapper featuring a detached shadow shell, eased bottom-to-top gradient, `MaterialTapTargetSize.shrinkWrap` alignment, typed `VoidCallback onPressed`, and preset typography/padding.
 - [card.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/card.dart): `CardAHW` question and answer card widget supporting selection highlights, text scroll, and inline blank replacement.
 - [info.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/info.dart): `GameInfo` popup widget displaying contextual information tooltips via `InfoPopupWidget`.
 - [snackbar.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/snackbar.dart): `showCustomSnackBar` shared floating rounded SnackBar sized dynamically to message length, font size/text scaler, and screen-responsive minimum dimensions.
@@ -335,6 +337,7 @@ Responsible for reading raw CSV cards from app assets on startup and making them
 - [load_event.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/load/presentation/bloc/load_event.dart): Sealed event hierarchy for card loading.
 - [load_state.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/load/presentation/bloc/load_state.dart): Sealed state hierarchy for card loading.
 - [start_page.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/load/presentation/page/start_page.dart): Entry screen where players input game seed, total players, and player number. Accepts `checkForUpdate` and `showExplicitContentWarning` flags (enabled on app boot in [main.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/main.dart), `false` by default when returning from a game), dispatches loading events to `LoadBloc`, listens for completed card lists, validates inputs, initializes `GameBloc`, and routes to `MasterGamePage` or `GamePage`.
+- [guide_button.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/load/presentation/widgets/guide_button.dart): `GuideButton` detached slate-gradient pill `OutlinedButton` launching the repository guide URL in the browser.
 
 ---
 

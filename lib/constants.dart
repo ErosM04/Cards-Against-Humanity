@@ -39,6 +39,10 @@ const int handLength = 10;
 /// Current version of the app, updated on every release build.
 const String appVersion = '0.1.0';
 
+/// Github repository main page
+const String repositoryUrl =
+    'https://github.com/ErosM04/Cards-Against-Humanity';
+
 /// GitHub API endpoint for the latest release metadata.
 const String githubLatestReleaseUrl =
     'https://api.github.com/repos/ErosM04/Cards-Against-Humanity/releases/latest';

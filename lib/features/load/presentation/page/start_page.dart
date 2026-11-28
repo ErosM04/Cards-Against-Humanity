@@ -13,8 +13,8 @@ import 'package:cards_against_humanity/features/game/presentation/pages/master_p
 import 'package:cards_against_humanity/core/widgets/textfield.dart';
 import 'package:cards_against_humanity/features/update/presentation/bloc/update_bloc.dart';
 import 'package:cards_against_humanity/features/update/presentation/widgets/update_listener.dart';
+import 'package:cards_against_humanity/features/load/presentation/widgets/guide_button.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Initial screen for configuring match parameters and launching a game.
@@ -100,7 +100,7 @@ class _StartPageState extends State<StartPage> {
       context.read<UpdateBloc>().add(const UpdateCacheClearRequested());
 
       // Checks if a new version exists and asks for download consent.
-      // The 2 seconds delay avoids showing dialogs before the initial frame settles.
+      // The 2 seconds delay avoids showing dialogs before the start screen settles.
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) {
           context.read<UpdateBloc>().add(const UpdateCheckRequested());
@@ -204,19 +204,8 @@ class _StartPageState extends State<StartPage> {
                       ),
                       const SizedBox(height: 40),
 
-                      // Link guide
-                      GestureDetector(
-                        onTap: () => launchUrl(Uri.parse(
-                            'https://github.com/ErosM04/Cards-Against-Humanity')),
-                        child: const Text(
-                          'Clicca qui per la guida!',
-                          style: TextStyle(
-                            color: Colors.blue,
-                            decoration: TextDecoration.underline,
-                            decorationColor: Colors.blue,
-                          ),
-                        ),
-                      ),
+                      // Guide button
+                      const GuideButton(),
                       const SizedBox(height: 40),
 
                       // Gioca button

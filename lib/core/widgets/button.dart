@@ -1,5 +1,41 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Builds a detached container decoration with an eased bottom-to-top gradient
+/// from [bottomColor] to [topColor] and layered ambient/drop shadows.
+BoxDecoration detachedGradientDecoration({
+  required Color topColor,
+  Color bottomColor = Colors.black,
+  Color? glowColor,
+  BorderRadius borderRadius = const BorderRadius.all(Radius.circular(20)),
+}) {
+  const stops = [0.0, 0.15, 0.35, 0.65, 1.0];
+  return BoxDecoration(
+    borderRadius: borderRadius,
+    gradient: LinearGradient(
+      begin: Alignment.bottomCenter,
+      end: Alignment.topCenter,
+      stops: stops,
+      colors: [
+        for (final t in stops)
+          Color.lerp(bottomColor, topColor, Curves.easeOutCubic.transform(t))!,
+      ],
+    ),
+    boxShadow: [
+      BoxShadow(
+        color: (glowColor ?? topColor).withAlpha(70),
+        blurRadius: 8,
+        spreadRadius: 0,
+        offset: const Offset(0, 2),
+      ),
+      BoxShadow(
+        color: Colors.black.withAlpha(150),
+        blurRadius: 8,
+        offset: const Offset(0, 5),
+      ),
+    ],
+  );
+}
+
 /// Custom elevated button whose horizontal width adapts to its [text] length.
 class CustomButton extends StatelessWidget {
   /// The text to display inside the button.
@@ -38,31 +74,21 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final baseColor = color ?? Theme.of(context).colorScheme.primary;
     final effectiveColor = Color.lerp(baseColor, Colors.black, 0.14)!;
+    final bottomColor = Color.lerp(effectiveColor, Colors.black, 0.4)!;
     return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: effectiveColor.withAlpha(70),
-            blurRadius: 8,
-            spreadRadius: 0,
-            offset: const Offset(0, 2),
-          ),
-          BoxShadow(
-            color: Colors.black.withAlpha(150),
-            blurRadius: 8,
-            offset: const Offset(0, 5),
-          ),
-        ],
+      decoration: detachedGradientDecoration(
+        topColor: effectiveColor,
+        bottomColor: bottomColor,
       ),
       child: ElevatedButton(
         style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(effectiveColor),
-          shadowColor: WidgetStatePropertyAll(effectiveColor.withAlpha(160)),
+          backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+          shadowColor: const WidgetStatePropertyAll(Colors.transparent),
           surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
-          elevation: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.pressed) ? 1 : 6,
-          ),
+          // Elevation stays 0 so Material doesn't paint a gray shadow behind
+          // the transparent fill over the DecoratedBox gradient.
+          elevation: const WidgetStatePropertyAll(0),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
           padding: WidgetStatePropertyAll(
             EdgeInsets.symmetric(
