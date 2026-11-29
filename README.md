@@ -6,23 +6,19 @@ Attenzione: questa app contiene termini espliciti e linguaggio scurrile.
 
 ![CAH](readme_images/CAH.gif)
 
-### Indice
-```
-$ Cards-Against-Humanity
-│
-├── Come giocare
-│   ├── Home Page
-│   ├── Master turn
-│   └── Player turn
-│
-├── Informazioni sul funzionamento
-│   └── Auto-Update
-│
-└── Download e Installazione
-```
+## Indice
+
+1. [Gameplay](#gameplay)
+    - 1.1 [Home Page](#home-page)
+    - 1.2 [Master turn](#master-turn)
+    - 1.3 [Player turn](#player-turn)
+2. [Informazioni sul funzionamento](#informazioni-sul-funzionamento)
+    - 2.1 [Auto-Update](#auto-update)
+3. [Download e Installazione](#download-e-installazione)
 
 
-## Come giocare
+
+## Gameplay
 
 ### Home Page
 Appena avviato il gioco ci troveremo davanti ad una schermata in cui vanno inseriti tre dati:
@@ -91,7 +87,7 @@ Di seguito un esempio di domanda in cui sono richieste 2 risposte; in questo cas
 
 
 ## Informazioni sul funzionamento
-Il gioco, basandosi su una semi-randomizzazione che utilizza un **seed** (il codice partita), per capirci come i mondi Minecraft, permette di randomizzare per tutti le stesse carte domananda e a tempo stesso diverse carte risposta. Perciò richiede che tutti i giocatori si trovino nello stesso posto (come nel gico vero, solo che questo è gratis).
+Il gioco, basandosi su una semi-randomizzazione che utilizza un **seed** (il codice partita), per capirci come i mondi di Minecraft, permette di pescare per tutti le stesse carte domananda e a tempo stesso diverse carte risposta. Perciò richiede che tutti i giocatori si trovino nello stesso posto (come nel gico vero, solo che questo è gratis) e usino lo stesso codice partita.
 In quest'app c'è anche un easteregg, buona fortuna a trovarlo.
 
 ### Auto-Update
