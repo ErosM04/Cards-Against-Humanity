@@ -78,8 +78,7 @@ class CardPage extends StatelessWidget {
 
   /// Used to build the complete card with the question and all the answers.
   Widget _buildCompleteCard(GameBloc gameBloc) {
-    final selectedTexts =
-        gameBloc.selectedCards.map((c) => c.text).toList();
+    final selectedTexts = gameBloc.selectedCards.map((c) => c.text).toList();
     return Column(
       children: [
         CompletedCard(
@@ -88,7 +87,8 @@ class CardPage extends StatelessWidget {
           isMainCard: true,
         ),
         const SizedBox(height: 10),
-        Text('ID carta/e: ${_extractCardsId(gameBloc)}'),
+        Text(
+            'ID cart${(gameBloc.cardsToClick > 1) ? 'e' : 'a'}: ${_extractCardsId(gameBloc)}'),
       ],
     );
   }
