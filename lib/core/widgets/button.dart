@@ -46,14 +46,15 @@ BoxDecoration detachedGradientDecoration({
 }
 
 /// Builds a [detachedGradientDecoration] tinted from [baseColor] (14%-darkened
-/// top to 40%-darkened bottom), matching the `"Gioca"` [CustomButton] gradient.
+/// top to [bottomDarken]-darkened bottom), matching accent badges and [CustomButton].
 BoxDecoration shadedGradientDecoration({
   required Color baseColor,
   BorderRadius borderRadius = const BorderRadius.all(Radius.circular(20)),
   double transitionSpeed = 1.0,
+  double bottomDarken = 0.4,
 }) {
   final topColor = Color.lerp(baseColor, Colors.black, 0.14)!;
-  final bottomColor = Color.lerp(topColor, Colors.black, 0.4)!;
+  final bottomColor = Color.lerp(topColor, Colors.black, bottomDarken)!;
   return detachedGradientDecoration(
     topColor: topColor,
     bottomColor: bottomColor,
@@ -100,7 +101,10 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final baseColor = color ?? Theme.of(context).colorScheme.primary;
     return DecoratedBox(
-      decoration: shadedGradientDecoration(baseColor: baseColor),
+      decoration: shadedGradientDecoration(
+        baseColor: baseColor,
+        bottomDarken: 0.55,
+      ),
       child: ElevatedButton(
         style: ButtonStyle(
           backgroundColor: const WidgetStatePropertyAll(Colors.transparent),

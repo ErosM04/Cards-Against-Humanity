@@ -87,8 +87,9 @@ void main() {
     await tester.enterText(fields.at(1), '25');
     await tester.enterText(fields.at(2), '2');
 
-    await tester.ensureVisible(find.text('Gioca'));
-    await tester.tap(find.text('Gioca'));
+    final giocaButton = find.widgetWithText(CustomButton, 'Gioca');
+    await tester.ensureVisible(giocaButton);
+    await tester.tap(giocaButton);
     await tester.pump();
 
     expect(find.text('Cazzo hai scritto?!'), findsOneWidget);
@@ -98,8 +99,8 @@ void main() {
 
     await tester.enterText(fields.at(1), '4');
     await tester.enterText(fields.at(2), '5');
-    await tester.ensureVisible(find.text('Gioca'));
-    await tester.tap(find.text('Gioca'));
+    await tester.ensureVisible(giocaButton);
+    await tester.tap(giocaButton);
     await tester.pump();
 
     expect(find.text('Il valore 5 è fuori dal range!'), findsOneWidget);

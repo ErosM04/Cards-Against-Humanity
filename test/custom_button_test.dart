@@ -38,6 +38,19 @@ void main() {
     );
 
     expect(longSize.width, greaterThan(shortSize.width * 2));
+    final shell = tester.widget<DecoratedBox>(
+      find
+          .descendant(
+            of: find.widgetWithText(CustomButton, 'No'),
+            matching: find.byType(DecoratedBox),
+          )
+          .first,
+    );
+    final decoration = shell.decoration as BoxDecoration;
+    final gradient = decoration.gradient! as LinearGradient;
+    final topColor = Color.lerp(appTheme.colorScheme.primary, Colors.black, 0.14)!;
+    expect(gradient.colors.first, Color.lerp(topColor, Colors.black, 0.55));
+    expect(gradient.colors.last, topColor);
     await tester.tap(find.text('No'));
     expect(tappedShort, isTrue);
   });
