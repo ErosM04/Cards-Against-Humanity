@@ -125,13 +125,20 @@ class _StartPageState extends State<StartPage> {
   }
 
   @override
-  Widget build(BuildContext context) => UpdateListener(
-        child: Scaffold(
-          appBar: const CustomAppBar(),
-          body: Center(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    return UpdateListener(
+      child: Scaffold(
+        appBar: const CustomAppBar(),
+        body: Center(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth:
+                      screenWidth >= 600 ? screenWidth * 0.6 : double.infinity,
+                ),
                 child: Form(
                   key: formKey,
                   child: Column(
@@ -234,7 +241,9 @@ class _StartPageState extends State<StartPage> {
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
 
   /// Creates a row with a subtitle on the left and an ``[GameInfo]`` on the right.
   ///

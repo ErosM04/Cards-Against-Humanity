@@ -1,5 +1,6 @@
 import 'package:cards_against_humanity/core/theme/theme.dart';
 import 'package:cards_against_humanity/core/widgets/card.dart';
+import 'package:cards_against_humanity/features/game/presentation/widgets/completed_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -95,5 +96,103 @@ void main() {
     );
     expect(tester.getSize(smallBox).width, closeTo(17.0 * 4.25, 0.01));
     expect(tester.getSize(smallBox).height, closeTo(17.0 * 0.1, 0.01));
+  });
+
+  testWidgets('CompletedCard fills leading, trailing, and open questions safely',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: appTheme,
+        home: const Scaffold(
+          body: Column(
+            children: [
+              CompletedCard(
+                questionText: '________ batte sempre tutto.',
+                answers: ['la pizza'],
+                isMainCard: true,
+              ),
+              CompletedCard(
+                questionText: 'Tra ________ preferisco ________',
+                answers: ['i gatti', 'i cani'],
+              ),
+              CompletedCard(
+                questionText: 'Cosa hai portato?',
+                answers: ['niente'],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.text('La pizza batte sempre tutto.', findRichText: true),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Tra i gatti preferisco i cani', findRichText: true),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Cosa hai portato?\n\nniente', findRichText: true),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Main CardAHW shrink-wraps text and caps width at 60% on wide screens',
+      (tester) async {
+    tester.view.physicalSize = const Size(1000, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: appTheme,
+        home: const Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CardAHW(text: 'Sì?', isMainCard: true, isClickable: false),
+                CardAHW(
+                  text: 'Domanda ________.',
+                  isMainCard: true,
+                  isClickable: false,
+                ),
+                CardAHW(
+                  text:
+                      'Questa è una domanda molto lunga che dovrebbe andare a capo entro il sessanta percento dello schermo tablet.',
+                  isMainCard: true,
+                  isClickable: false,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    Container cardBox(Finder cardFinder) => tester.widget<Container>(
+          find
+              .descendant(
+                of: cardFinder,
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+
+    final cards = find.byType(CardAHW);
+    final shortWidth = tester.getSize(find.byWidget(cardBox(cards.at(0)))).width;
+    final mediumWidth =
+        tester.getSize(find.byWidget(cardBox(cards.at(1)))).width;
+    final longWidth = tester.getSize(find.byWidget(cardBox(cards.at(2)))).width;
+
+    expect(shortWidth, equals(200.0));
+    expect(mediumWidth, greaterThan(200.0));
+    expect(mediumWidth, lessThan(600.0));
+    expect(longWidth, lessThanOrEqualTo(600.0));
   });
 }

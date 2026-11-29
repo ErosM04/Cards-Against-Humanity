@@ -12,3 +12,5 @@
 - [X] Add warning SnackBar for explicit content
 - [X] Restricted update check to boot only
 - [X] Lock landscape mode in small devices
+- [X] Modify the master page so that the second screen has the cards already completed
+- [ ] Fix the app icon for latest Android versions

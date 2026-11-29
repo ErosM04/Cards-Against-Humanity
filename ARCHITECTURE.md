@@ -231,11 +231,13 @@ lib/
     │       │   ├── game_data.dart
     │       │   ├── game_event.dart
     │       │   └── game_state.dart
-    │       └── pages/
-    │           ├── start_page.dart  (handled in features/load)
-    │           ├── game_page.dart
-    │           ├── card_page.dart
-    │           └── master_page.dart
+    │       ├── pages/
+    │       │   ├── start_page.dart  (handled in features/load)
+    │       │   ├── game_page.dart
+    │       │   ├── card_page.dart
+    │       │   └── master_page.dart
+    │       └── widgets/
+    │           └── completed_card.dart
     │
     └── update/
         ├── data/
@@ -308,7 +310,7 @@ lib/
 - [theme.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/theme/theme.dart): App dark theme styling with orange color accents (`ColorScheme.dark`), transparent app bar, and rounded button themes using `material_ui`.
 - [appbar.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/appbar.dart): `CustomAppBar` lightweight `StatelessWidget` implementing `PreferredSizeWidget` displaying app title and dynamic score/rounds counter.
 - [button.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/button.dart): Shared `detachedGradientDecoration` helper and `CustomButton` elevated button wrapper featuring a detached shadow shell, eased bottom-to-top gradient, `MaterialTapTargetSize.shrinkWrap` alignment, typed `VoidCallback onPressed`, and preset typography/padding.
-- [card.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/card.dart): `CardAHW` question and answer card widget supporting selection highlights, text scroll, and inline blank replacement.
+- [card.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/card.dart): `CardAHW` question and answer card shell supporting selection highlights, text scroll, question blank underlines, and custom rich `child` content.
 - [info.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/info.dart): `GameInfo` popup widget displaying contextual information tooltips via `InfoPopupWidget`.
 - [snackbar.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/snackbar.dart): `showCustomSnackBar` shared floating rounded SnackBar sized dynamically to message length, font size/text scaler, and screen-responsive minimum dimensions.
 - [textfield.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/core/widgets/textfield.dart): `CustomTextField` detached white-bordered input box wrapping `FormField`/`TextField` configured with `TextInputType.phone`, non-empty guard, custom `validator` hook, and external `errorText` support.
@@ -362,8 +364,9 @@ Responsible for game rounds, card drawing via PRNG, card selection, Master answe
 - [game_event.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/game/presentation/bloc/game_event.dart): Sealed game events (`StartRound`, `AnswerCardsRequested`, `CardClicked`, `RoundWon`, `RoundLost`).
 - [game_state.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/game/presentation/bloc/game_state.dart): Sealed game states (`RoundStart`, `RoundReady`, `FirstCardCliked`, `SecondCardCliked`, `AnswerCardsLoaded`, `LoadFailure`).
 - [game_page.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/game/presentation/pages/game_page.dart): Normal player UI displaying current question, hand carousel, and card selection logic via `BlocConsumer<GameBloc, GameState>`.
-- [card_page.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/game/presentation/pages/card_page.dart): Displays the completed question with chosen answer(s) and card IDs from `GameBloc`, along with "Ho vinto" and "Ho perso" outcome buttons dispatching `RoundWon` / `RoundLost` and `StartRound`.
-- [master_page.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/game/presentation/pages/master_page.dart): Master UI displaying current question, validated text input for card IDs, inline field error feedback on syntax errors or `LoadFailure`, and randomized card carousel for selecting the winner via `BlocConsumer<GameBloc, GameState>`.
+- [card_page.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/game/presentation/pages/card_page.dart): Displays the completed question via `CompletedCard` and selected card IDs from `GameBloc`, along with "Ho vinto" and "Ho perso" outcome buttons dispatching `RoundWon` / `RoundLost` and `StartRound`.
+- [master_page.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/game/presentation/pages/master_page.dart): Master UI displaying current question, validated text input for card IDs, inline field error feedback on syntax errors or `LoadFailure`, and a randomized `CompletedCard` carousel for selecting the winner via `BlocConsumer<GameBloc, GameState>`.
+- [completed_card.dart](file:///C:/Users/erosm/Desktop/Cards-Against-Humanity/lib/features/game/presentation/widgets/completed_card.dart): `CompletedCard` widget rendering a question card filled inline with highlighted orange answer text inside `CardAHW`, shared by `CardPage` and `MasterGamePage`.
 
 ---
 

@@ -4,7 +4,7 @@ import 'package:cards_against_humanity/features/game/presentation/pages/master_p
 import 'package:cards_against_humanity/init_dependencies.dart';
 import 'package:cards_against_humanity/core/widgets/appbar.dart';
 import 'package:cards_against_humanity/core/widgets/button.dart';
-import 'package:cards_against_humanity/core/widgets/card.dart';
+import 'package:cards_against_humanity/features/game/presentation/widgets/completed_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -76,18 +76,16 @@ class CardPage extends StatelessWidget {
         },
       );
 
-  /// Used to build the complete card with the question and all the answer.
-  /// Answers are in a different color.
+  /// Used to build the complete card with the question and all the answers.
   Widget _buildCompleteCard(GameBloc gameBloc) {
     final selectedTexts =
-        gameBloc.selectedCards.map((c) => '${c.id} - ${c.text}').toList();
+        gameBloc.selectedCards.map((c) => c.text).toList();
     return Column(
       children: [
-        CardAHW(
-          text: gameBloc.currentQuestion?.text ?? '',
-          isClickable: false,
+        CompletedCard(
+          questionText: gameBloc.currentQuestion?.text ?? '',
+          answers: selectedTexts,
           isMainCard: true,
-          answersList: selectedTexts,
         ),
         const SizedBox(height: 10),
         Text('ID carta/e: ${_extractCardsId(gameBloc)}'),

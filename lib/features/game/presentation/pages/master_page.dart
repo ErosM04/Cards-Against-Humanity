@@ -8,6 +8,7 @@ import 'package:cards_against_humanity/core/widgets/appbar.dart';
 import 'package:cards_against_humanity/core/widgets/button.dart';
 import 'package:cards_against_humanity/core/widgets/card.dart';
 import 'package:cards_against_humanity/core/widgets/info.dart';
+import 'package:cards_against_humanity/features/game/presentation/widgets/completed_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,8 +21,8 @@ class MasterGamePage extends StatefulWidget {
 }
 
 class _MasterGamePageState extends State<MasterGamePage> {
-  /// The list of answer cards that will be inserted by the player.
-  List<String> answerCardList = [];
+  /// Shuffled list of submitted answer groups (1 or 2 cards per player).
+  List<List<String>> submittedAnswerSets = [];
 
   /// The controller of the [TextField] where the players inserts the ids of the answer cards.
   final textController = TextEditingController();
@@ -52,23 +53,12 @@ class _MasterGamePageState extends State<MasterGamePage> {
                 answers.length,
                 (index) => answers.getCardAt(index).text,
               );
-
-              if (gameBloc.cardsToClick == 1) {
-                answerTexts.shuffle();
-                setState(() => answerCardList = answerTexts);
-              } else {
-                List<List<String>> bigList = [];
-                for (var i = 0; i < answerTexts.length; i += 2) {
-                  bigList.add([answerTexts[i], answerTexts[i + 1]]);
-                }
-                bigList.shuffle();
-
-                List<String> resultList = [];
-                for (List<String> list in bigList) {
-                  resultList.add('${list[0]}\n\n${list[1]}');
-                }
-                setState(() => answerCardList = resultList);
-              }
+              final step = gameBloc.cardsToClick;
+              final grouped = <List<String>>[
+                for (var i = 0; i < answerTexts.length; i += step)
+                  answerTexts.sublist(i, i + step),
+              ]..shuffle();
+              setState(() => submittedAnswerSets = grouped);
             }
           } else if (state is LoadFailure && state.message.isNotEmpty) {
             setState(() => _inputError = state.message);
@@ -90,11 +80,12 @@ class _MasterGamePageState extends State<MasterGamePage> {
               builder: (context, constraints) {
                 final screenHeight = MediaQuery.sizeOf(context).height;
                 final edgeSpacing = (screenHeight * 0.05).clamp(24.0, 72.0);
-                final isInputPhase = answerCardList.isEmpty;
+                final isInputPhase = submittedAnswerSets.isEmpty;
 
                 return SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
+                      minWidth: constraints.maxWidth,
                       minHeight: constraints.maxHeight,
                     ),
                     child: Padding(
@@ -122,7 +113,10 @@ class _MasterGamePageState extends State<MasterGamePage> {
                                 padding: const EdgeInsets.only(bottom: 16),
                                 child: isInputPhase
                                     ? _buildCardInputWidgets(gameBloc)
-                                    : _buildCardCarousel(answerCardList),
+                                    : _buildCardCarousel(
+                                        gameBloc.currentQuestion?.text ?? '',
+                                        submittedAnswerSets,
+                                      ),
                               ),
                             ],
                           ),
@@ -210,51 +204,67 @@ class _MasterGamePageState extends State<MasterGamePage> {
     final exampleHint = gameBloc.cardsToClick == 2
         ? 'es: 11.22.104.35.7.89'
         : 'es: 11.22.104';
-    return Form(
-      key: _formKey,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildSubTitle('Inserisci i numeri delle carte:', fontSize: 22),
-          _buildSubTitle(
-            exampleHint,
-            fontSize: 18,
-            verticalPadding: 2,
-            info: cardsIdInput,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: CustomTextField(
-              controller: textController,
-              errorText: _inputError,
-              onChanged: (_) {
-                if (_inputError != null) {
-                  setState(() => _inputError = null);
-                }
-              },
-              validator: (value) =>
-                  validateCardIdsInput(value!, expectedCount),
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxWidth: screenWidth >= 600 ? screenWidth * 0.6 : double.infinity,
+      ),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildSubTitle('Inserisci i numeri delle carte:', fontSize: 22),
+            _buildSubTitle(
+              exampleHint,
+              fontSize: 18,
+              verticalPadding: 2,
+              info: cardsIdInput,
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: CustomTextField(
+                controller: textController,
+                errorText: _inputError,
+                onChanged: (_) {
+                  if (_inputError != null) {
+                    setState(() => _inputError = null);
+                  }
+                },
+                validator: (value) =>
+                    validateCardIdsInput(value!, expectedCount),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  /// Takes a list of answers and build a horizontal list of [CardAHW] containg the different answers of the different
-  /// players (shuffled).
-  Widget _buildCardCarousel(List<String> list) => SizedBox(
-        height: 220,
-        child: ListView.builder(
-            itemCount: list.length,
-            shrinkWrap: true,
-            clipBehavior: Clip.none,
-            controller: ScrollController(),
-            scrollDirection: Axis.horizontal,
-            itemBuilder: (context, index) => CardAHW(
-                  text: list[index],
-                  isClickable: false,
-                )),
+  /// Builds the `'Completamenti:'` header and horizontal carousel of shuffled [CompletedCard] submissions.
+  Widget _buildCardCarousel(
+    String questionText,
+    List<List<String>> submissions,
+  ) =>
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildSubTitle('Completamenti:', fontSize: 22),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 220,
+            child: ListView.builder(
+              itemCount: submissions.length,
+              shrinkWrap: true,
+              clipBehavior: Clip.none,
+              scrollDirection: Axis.horizontal,
+              itemBuilder: (context, index) => CompletedCard(
+                questionText: questionText,
+                answers: submissions[index],
+              ),
+            ),
+          ),
+        ],
       );
 
   /// Builds a customizable subtitle

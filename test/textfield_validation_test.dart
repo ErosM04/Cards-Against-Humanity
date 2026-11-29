@@ -12,6 +12,7 @@ import 'package:cards_against_humanity/features/game/domain/usecases/draw_next_q
 import 'package:cards_against_humanity/features/game/domain/usecases/retrive_answers.dart';
 import 'package:cards_against_humanity/features/game/presentation/bloc/game_bloc.dart';
 import 'package:cards_against_humanity/features/game/presentation/pages/master_page.dart';
+import 'package:cards_against_humanity/features/game/presentation/widgets/completed_card.dart';
 import 'package:cards_against_humanity/features/load/domain/usecases/load_answers.dart';
 import 'package:cards_against_humanity/features/load/domain/usecases/load_questions.dart';
 import 'package:cards_against_humanity/features/load/presentation/bloc/load_bloc.dart';
@@ -332,6 +333,63 @@ void main() {
     expect(tablet.formToButtonGap, greaterThan(tablet.cardToFormGap));
     expect(find.byType(CustomTextField), findsOneWidget);
     expect(find.text('es: 11.22.104'), findsOneWidget);
+    expect(tester.getSize(find.byType(Form)).width, lessThanOrEqualTo(540.0));
+    expect(
+      tester.getSize(find.byType(CustomTextField)).width,
+      lessThanOrEqualTo(540.0),
+    );
+    expect(tester.getCenter(find.byType(CardAHW)).dx, closeTo(450.0, 1.0));
+    expect(tester.getCenter(find.byType(Form)).dx, closeTo(450.0, 1.0));
+    expect(
+      tester.getCenter(find.byType(CustomButton)).dx,
+      closeTo(450.0, 1.0),
+    );
+  });
+
+  testWidgets('StartPage caps form, subtitles, and text fields at 60% on wide screens',
+      (tester) async {
+    tester.view.physicalSize = const Size(1000, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    final loadRepo = TextFieldStubLoadRepo(makeQuestions(), makeAnswers());
+    final loadBloc = LoadBloc(
+      loadQuestions: LoadQuestions(loadRepository: loadRepo),
+      loadAnswers: LoadAnswers(loadRepository: loadRepo),
+    );
+    final updateBloc = UpdateBloc(
+      checkForUpdate: CheckForUpdate(updateRepository: FakeUpdateRepository()),
+      downloadApk: DownloadApk(updateRepository: FakeUpdateRepository()),
+      installApk: InstallApk(updateRepository: FakeUpdateRepository()),
+      clearCachedUpdates:
+          ClearCachedUpdates(updateRepository: FakeUpdateRepository()),
+      managePermission:
+          ManageUpdatePermission(updateRepository: FakeUpdateRepository()),
+      permissionPromptDelay: Duration.zero,
+    );
+    addTearDown(() async {
+      await loadBloc.close();
+      await updateBloc.close();
+    });
+
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: loadBloc),
+          BlocProvider.value(value: updateBloc),
+        ],
+        child: const MaterialApp(home: StartPage()),
+      ),
+    );
+
+    expect(tester.getSize(find.byType(Form)).width, lessThanOrEqualTo(600.0));
+    expect(
+      tester.getSize(find.byType(CustomTextField).first).width,
+      lessThanOrEqualTo(600.0),
+    );
   });
 
   testWidgets('MasterGamePage shows 6-number example when question requires 2 answers',
@@ -373,5 +431,21 @@ void main() {
 
     expect(find.text('es: 11.22.104.35.7.89'), findsOneWidget);
     expect(find.text('es: 11.22.104'), findsNothing);
+
+    final eligible = gameBloc.gameData.otherPlayersCardIds;
+    final idsInput = eligible.take(4).join('.');
+    await tester.enterText(find.byType(TextField), idsInput);
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Mostra carte'));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    });
+    await tester.pump();
+
+    expect(find.text('Completamenti:'), findsOneWidget);
+    expect(find.byType(CompletedCard), findsNWidgets(2));
+    expect(
+      find.textContaining('Domanda Risposta ', findRichText: true),
+      findsNWidgets(2),
+    );
   });
 }
