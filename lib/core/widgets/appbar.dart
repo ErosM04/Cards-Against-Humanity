@@ -1,3 +1,4 @@
+import 'package:cards_against_humanity/core/widgets/button.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Customized [AppBar] for Cards Against Humanity.
@@ -23,7 +24,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accentColor = Theme.of(context).colorScheme.secondary;
+    final accentColor = Theme.of(context).colorScheme.primary;
     return AppBar(
       centerTitle: true,
       leading: leading,
@@ -43,9 +44,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             const SizedBox(width: 5),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: accentColor,
+              decoration: shadedGradientDecoration(
+                baseColor: accentColor,
                 borderRadius: BorderRadius.circular(13),
+                transitionSpeed: 2.5,
               ),
               child: const Text(
                 'Humanity',

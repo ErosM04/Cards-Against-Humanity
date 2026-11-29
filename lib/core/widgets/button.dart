@@ -2,13 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 /// Builds a detached container decoration with an eased bottom-to-top gradient
 /// from [bottomColor] to [topColor] and layered ambient/drop shadows.
+/// Values of [transitionSpeed] greater than `1.0` accelerate the transition near the bottom.
 BoxDecoration detachedGradientDecoration({
   required Color topColor,
   Color bottomColor = Colors.black,
   Color? glowColor,
   BorderRadius borderRadius = const BorderRadius.all(Radius.circular(20)),
+  double transitionSpeed = 1.0,
 }) {
-  const stops = [0.0, 0.15, 0.35, 0.65, 1.0];
+  assert(transitionSpeed > 0);
+  const stops = [0.0, 0.08, 0.15, 0.35, 0.65, 1.0];
   return BoxDecoration(
     borderRadius: borderRadius,
     gradient: LinearGradient(
@@ -17,7 +20,13 @@ BoxDecoration detachedGradientDecoration({
       stops: stops,
       colors: [
         for (final t in stops)
-          Color.lerp(bottomColor, topColor, Curves.easeOutCubic.transform(t))!,
+          Color.lerp(
+            bottomColor,
+            topColor,
+            Curves.easeOutCubic.transform(
+              (t * transitionSpeed).clamp(0.0, 1.0),
+            ),
+          )!,
       ],
     ),
     boxShadow: [
@@ -33,6 +42,23 @@ BoxDecoration detachedGradientDecoration({
         offset: const Offset(0, 5),
       ),
     ],
+  );
+}
+
+/// Builds a [detachedGradientDecoration] tinted from [baseColor] (14%-darkened
+/// top to 40%-darkened bottom), matching the `"Gioca"` [CustomButton] gradient.
+BoxDecoration shadedGradientDecoration({
+  required Color baseColor,
+  BorderRadius borderRadius = const BorderRadius.all(Radius.circular(20)),
+  double transitionSpeed = 1.0,
+}) {
+  final topColor = Color.lerp(baseColor, Colors.black, 0.14)!;
+  final bottomColor = Color.lerp(topColor, Colors.black, 0.4)!;
+  return detachedGradientDecoration(
+    topColor: topColor,
+    bottomColor: bottomColor,
+    borderRadius: borderRadius,
+    transitionSpeed: transitionSpeed,
   );
 }
 
@@ -73,13 +99,8 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final baseColor = color ?? Theme.of(context).colorScheme.primary;
-    final effectiveColor = Color.lerp(baseColor, Colors.black, 0.14)!;
-    final bottomColor = Color.lerp(effectiveColor, Colors.black, 0.4)!;
     return DecoratedBox(
-      decoration: detachedGradientDecoration(
-        topColor: effectiveColor,
-        bottomColor: bottomColor,
-      ),
+      decoration: shadedGradientDecoration(baseColor: baseColor),
       child: ElevatedButton(
         style: ButtonStyle(
           backgroundColor: const WidgetStatePropertyAll(Colors.transparent),

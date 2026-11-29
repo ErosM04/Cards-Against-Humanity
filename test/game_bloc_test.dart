@@ -298,5 +298,26 @@ void main() {
     expect(find.text('Cards Against'), findsOneWidget);
     expect(find.text('Humanity'), findsOneWidget);
     expect(find.textContaining('/'), findsNothing);
+
+    final badgeContainer = tester.widget<Container>(
+      find
+          .ancestor(
+            of: find.text('Humanity'),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+    final decoration = badgeContainer.decoration! as BoxDecoration;
+    final gradient = decoration.gradient! as LinearGradient;
+    final primary = Theme.of(
+      tester.element(find.text('Humanity')),
+    ).colorScheme.primary;
+    final topColor = Color.lerp(primary, Colors.black, 0.14)!;
+    expect(gradient.begin, Alignment.bottomCenter);
+    expect(gradient.end, Alignment.topCenter);
+    expect(gradient.colors.first, Color.lerp(topColor, Colors.black, 0.4));
+    expect(gradient.colors.last, topColor);
+    // Accelerated transition (transitionSpeed > 1) reaches topColor well before the top.
+    expect(gradient.colors[4], equals(topColor));
   });
 }
