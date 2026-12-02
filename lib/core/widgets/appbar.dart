@@ -50,7 +50,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 transitionSpeed: 2.5,
               ),
               child: const Text(
-                'Humanity',
+                'humanity',
                 style: TextStyle(
                   color: Colors.black,
                   fontWeight: FontWeight.bold,
