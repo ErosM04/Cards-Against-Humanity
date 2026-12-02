@@ -38,8 +38,10 @@ dev_dependencies:
 
 flutter_launcher_icons:
   android: true
-  ios: true
-  image_path: "assets/icons/app_icon.png"
+  image_path: "assets/icons/legacy_format_icon.png" # iOS & pre-Android 8 legacy icon
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/icons/foreground_icon.png" # standard icon
+  adaptive_icon_monochrome: "assets/icons/monochrome_icon.png" # optional Android 13+ Material You themed icon 
 
 
 flutter:
