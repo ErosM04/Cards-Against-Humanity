@@ -79,23 +79,14 @@ class CardPage extends StatelessWidget {
   /// Used to build the complete card with the question and all the answers.
   Widget _buildCompleteCard(GameBloc gameBloc) {
     final selectedTexts = gameBloc.selectedCards.map((c) => c.text).toList();
-    return Column(
-      children: [
-        CompletedCard(
-          questionText: gameBloc.currentQuestion?.text ?? '',
-          answers: selectedTexts,
-          isMainCard: true,
-        ),
-        const SizedBox(height: 10),
-        Text(
-            'ID cart${(gameBloc.cardsToClick > 1) ? 'e' : 'a'}: ${_extractCardsId(gameBloc)}'),
-      ],
+    final selectedIds = gameBloc.selectedCards.map((c) => c.id).toList();
+    return CompletedCard(
+      questionText: gameBloc.currentQuestion?.text ?? '',
+      answers: selectedTexts,
+      cardIds: selectedIds,
+      isMainCard: true,
     );
   }
-
-  /// Extracts the ids of the selected cards. E.g.: "121, 557"
-  String _extractCardsId(GameBloc gameBloc) =>
-      gameBloc.selectedCards.map((c) => c.id.toString()).join(', ');
 
   /// Goes to a Master page if the next round is the round of the actual player, otherwise goes to the Game page.
   void _goToNewRound(BuildContext context) {

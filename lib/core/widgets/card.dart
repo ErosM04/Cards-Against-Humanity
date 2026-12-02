@@ -1,3 +1,4 @@
+import 'package:cards_against_humanity/core/widgets/card_id_box.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Widget used to create a card shell for answers, questions, or custom rich content.
@@ -21,6 +22,9 @@ class CardAHW extends StatefulWidget {
   /// If this card is currently selected.
   final bool isSelected;
 
+  /// Optional card ID(s) displayed in the top-right badge for player answer cards and [CardPage].
+  final List<int> cardIds;
+
   const CardAHW({
     super.key,
     this.text = '',
@@ -29,6 +33,7 @@ class CardAHW extends StatefulWidget {
     this.isMainCard = false,
     this.child,
     this.isSelected = false,
+    this.cardIds = const [],
   });
 
   @override
@@ -46,11 +51,18 @@ class _CardAHWState extends State<CardAHW>
     final colorScheme = Theme.of(context).colorScheme;
     final screenWidth = MediaQuery.sizeOf(context).width;
     final isCardActive = widget.isClickable && widget.isSelected;
+    final showIdBox =
+        widget.cardIds.isNotEmpty && (widget.isClickable || widget.isMainCard);
+    final cardBackground =
+        isCardActive ? colorScheme.primary : const Color(0xFF232327);
     final borderColor = isCardActive
         ? colorScheme.secondary
         : widget.isMainCard
             ? colorScheme.primary
             : Colors.white;
+    final textColor =
+        isCardActive ? colorScheme.tertiary : Colors.white;
+    final mainFontSize = widget.isMainCard ? 20.0 : 17.0;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -64,7 +76,7 @@ class _CardAHWState extends State<CardAHW>
               )
             : const BoxConstraints.tightFor(width: 200),
         decoration: BoxDecoration(
-          color: isCardActive ? colorScheme.primary : const Color(0xFF232327),
+          color: cardBackground,
           border: Border.all(color: borderColor, width: 1.5),
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
@@ -82,11 +94,32 @@ class _CardAHWState extends State<CardAHW>
           ],
         ),
         child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: () => widget.isClickable ? widget.onClicked?.call() : null,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-                vertical: (widget.isMainCard) ? 40 : 30, horizontal: 20),
-            child: _buildCustomText(isCardActive),
+          child: Stack(
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(
+                    vertical: (widget.isMainCard) ? 40 : 30, horizontal: 20),
+                child: _buildCustomText(textColor, mainFontSize),
+              ),
+              if (showIdBox)
+                Positioned(
+                  top: widget.isMainCard ? 9 : 6,
+                  right: widget.isMainCard ? 10 : 8,
+                  child: CardIdBox(
+                    cardIds: widget.cardIds,
+                    fontSize: widget.isMainCard ? 15.0 : 12.5,
+                    borderColor: isCardActive ? textColor : borderColor,
+                    backgroundColor:
+                        isCardActive ? textColor : const Color(0xFF303036),
+                    textColor: isCardActive ? cardBackground : borderColor,
+                    borderRadius: widget.isMainCard ? 9.0 : 8.0,
+                    minSize: widget.isMainCard ? 26.0 : 22.0,
+                    glowColor: isCardActive ? null : borderColor,
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -94,11 +127,7 @@ class _CardAHWState extends State<CardAHW>
   }
 
   /// Builds scrollable card body from [CardAHW.child] or question/answer [CardAHW.text].
-  Widget _buildCustomText(bool isCardActive) {
-    final textColor = isCardActive
-        ? Theme.of(context).colorScheme.tertiary
-        : Colors.white;
-    final fontSize = widget.isMainCard ? 20.0 : 17.0;
+  Widget _buildCustomText(Color textColor, double fontSize) {
     final textStyle = TextStyle(fontSize: fontSize, color: textColor);
 
     return SingleChildScrollView(

@@ -12,11 +12,15 @@ class CompletedCard extends StatelessWidget {
   /// Whether to render full-width main-card styling instead of carousel size.
   final bool isMainCard;
 
+  /// Optional answer card ID(s) forwarded to [CardAHW] for the player summary card.
+  final List<int> cardIds;
+
   const CompletedCard({
     super.key,
     required this.questionText,
     required this.answers,
     this.isMainCard = false,
+    this.cardIds = const [],
   });
 
   @override
@@ -27,6 +31,7 @@ class CompletedCard extends StatelessWidget {
     return CardAHW(
       isClickable: false,
       isMainCard: isMainCard,
+      cardIds: cardIds,
       child: Text.rich(
         TextSpan(
           style: TextStyle(fontSize: fontSize, color: Colors.white),

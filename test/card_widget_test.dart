@@ -1,5 +1,6 @@
 import 'package:cards_against_humanity/core/theme/theme.dart';
 import 'package:cards_against_humanity/core/widgets/card.dart';
+import 'package:cards_against_humanity/core/widgets/card_id_box.dart';
 import 'package:cards_against_humanity/features/game/presentation/widgets/completed_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -194,5 +195,89 @@ void main() {
     expect(mediumWidth, greaterThan(200.0));
     expect(mediumWidth, lessThan(600.0));
     expect(longWidth, lessThanOrEqualTo(600.0));
+  });
+
+  testWidgets(
+      'CardIdBox displays only on clickable/main cards, inverts when active, and does not shift card text',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: appTheme,
+        home: const Scaffold(
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                CardAHW(text: 'Senza ID'),
+                CardAHW(text: 'Risposta', cardIds: [7]),
+                CardAHW(text: 'Selezionata', isSelected: true, cardIds: [42]),
+                CompletedCard(
+                  questionText: 'Tra ________ e ________',
+                  answers: ['uno', 'due'],
+                  isMainCard: true,
+                  cardIds: [121, 557],
+                ),
+                CompletedCard(
+                  questionText: 'Master',
+                  answers: ['risposta'],
+                  cardIds: [999],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(CardIdBox), findsNWidgets(3));
+    expect(find.text('7'), findsOneWidget);
+    expect(find.text('42'), findsOneWidget);
+    expect(find.text('121, 557'), findsOneWidget);
+    expect(find.text('999'), findsNothing);
+
+    final noIdCardTop = tester.getTopLeft(
+      find.ancestor(of: find.text('Senza ID'), matching: find.byType(Container)).first,
+    );
+    final noIdTextTop = tester.getTopLeft(find.text('Senza ID')).dy - noIdCardTop.dy;
+    final withIdCardRect = tester.getRect(
+      find.ancestor(of: find.text('Risposta'), matching: find.byType(Container)).first,
+    );
+    final withIdTextTop =
+        tester.getTopLeft(find.text('Risposta')).dy - withIdCardRect.top;
+    expect(withIdTextTop, closeTo(noIdTextTop, 0.01));
+
+    final answerBadgeRect = tester.getRect(find.byType(CardIdBox).at(0));
+    expect(answerBadgeRect.top, greaterThan(withIdCardRect.top));
+    expect(answerBadgeRect.right, lessThan(withIdCardRect.right));
+    expect(tester.widget<Text>(find.text('7')).style?.fontSize, lessThan(17.0));
+
+    final selectedBadgeContainer = tester.widget<Container>(
+      find.descendant(
+        of: find.byType(CardIdBox).at(1),
+        matching: find.byType(Container),
+      ),
+    );
+    final selectedDec = selectedBadgeContainer.decoration! as BoxDecoration;
+    expect(
+      (selectedDec.border! as Border).top.color,
+      equals(appTheme.colorScheme.tertiary),
+    );
+    expect(selectedDec.color, equals(appTheme.colorScheme.tertiary));
+    expect(
+      tester.widget<Text>(find.text('42')).style?.color,
+      equals(appTheme.colorScheme.primary),
+    );
+
+    final mainBadgeContainer = tester.widget<Container>(
+      find.descendant(
+        of: find.byType(CardIdBox).at(2),
+        matching: find.byType(Container),
+      ),
+    );
+    final mainDec = mainBadgeContainer.decoration! as BoxDecoration;
+    expect(
+      (mainDec.border! as Border).top.color,
+      equals(appTheme.colorScheme.primary),
+    );
+    expect(tester.widget<Text>(find.text('121, 557')).style?.fontSize, lessThan(20.0));
   });
 }

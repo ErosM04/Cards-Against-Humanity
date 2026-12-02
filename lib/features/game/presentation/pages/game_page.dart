@@ -102,10 +102,10 @@ class _GamePageState extends State<GamePage> {
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
           final card = hand.getCardAt(index);
-          final cardText = '${card.id} - ${card.text}';
           final isSelected = gameBloc.selectedCards.contains(card);
           return CardAHW(
-            text: cardText,
+            text: card.text,
+            cardIds: [card.id],
             isSelected: isSelected,
             onClicked: () {
               context.read<GameBloc>().add(CardClicked(card));

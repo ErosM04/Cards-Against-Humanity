@@ -14,3 +14,5 @@
 - [X] Lock landscape mode in small devices
 - [X] Modify the master page so that the second screen has the cards already completed
 - [X] Fix the app icon for latest Android versions
+- [X] Add a box to display the card ID inside the card borders
+- [ ] Verify text is centred in cards
