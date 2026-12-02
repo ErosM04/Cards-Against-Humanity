@@ -36,9 +36,18 @@ class UpdatePromptDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Scaricare la versione ${release.version}?',
-            style: const TextStyle(fontSize: 16.5),
+          Text.rich(
+            TextSpan(
+              text: 'Scaricare la versione ',
+              style: const TextStyle(fontSize: 16.5),
+              children: [
+                TextSpan(
+                  text: '${release.version}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const TextSpan(text: '?'),
+              ],
+            ),
           ),
           const SizedBox(height: 10),
           Divider(height: 1, thickness: 2, color: accentColor),
