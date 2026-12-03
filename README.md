@@ -116,7 +116,7 @@ Come visibile dall'immagine nel banner per il consenso all'aggiornamento vengono
 - Il numero della nuova versione 
 - Le ``Funzionalità``
 - Le ``Modifiche``
-- I ``Bug fixies``.
+- I ``Bug fixies``
 
 In aggiunta vi è anche un [link](https://github.com/ErosM04/Cards-Against-Humanity/releases/latest) all'ultimo release per visualizzare nel dettaglio tutti i cambiamenti.
 
