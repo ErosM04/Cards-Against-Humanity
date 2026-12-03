@@ -37,7 +37,7 @@ const int minPlayers = 3;
 const int handLength = 10;
 
 /// Current version of the app, updated on every release build.
-const String appVersion = '0.1.0';
+const String appVersion = '1.0.0';
 
 /// Github repository main page
 const String repositoryUrl =

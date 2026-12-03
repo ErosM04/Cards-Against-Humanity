@@ -1,7 +1,7 @@
 name: cards_against_humanity
-description: Not so politically correct.
+description: Mobile app per giocare alla versione italiana di Cards Against Humanity.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-version: 0.4.0+4
+version: 1.0.0+3
 
 
 environment:
@@ -27,7 +27,7 @@ dependencies:
   flutter_bloc:
   fpdart: 
   get_it: 
-  material_ui: ^1.11.1
+  material_ui:
 
 
 dev_dependencies:
