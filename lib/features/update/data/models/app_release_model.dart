@@ -24,7 +24,7 @@ class AppReleaseModel extends AppRelease {
       description: (json['body'] ?? '').toString(),
       isDraft: json['draft'] == true,
       // downloadUrl: githubLatestApkUrl,
-      downloadUrl: githubReleaseFolderApkUrl,
+      downloadUrl: githubLatestApkUrl,
       releaseUrl: (json['html_url'] ?? githubReleasesPageUrl).toString(),
     );
   }
