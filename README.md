@@ -49,7 +49,7 @@ Nel caso in cui **non** avessimo iniziato come giocatore **1** ci troveremmo dav
 
 Nella schermata potremmo vedere al centro la carta domanda con uno spazio vuoto da completare indicato da ``_______``. Per colmare quel buco con qualche cazzata ci basterà cliccare una delle carte risposta dal carosello sottostante che rappresenta la nostra mano di **10** carte.
 
-Inoltre nella barra in alto, a sinistra vi è un icona per terminare la partita e a destra il nostro attuale punteggio, attualmente 0/0 poiché siamo ancora al primo turno.
+Inoltre nella barra in alto, a sinistra vi è un icona per terminare la partita e a destra il nostro attuale punteggio, attualmente `0/0` poiché siamo ancora al primo turno.
 
 <div align="center">
     <img src="readme_images/player_page.jpg" width=200>
@@ -57,13 +57,13 @@ Inoltre nella barra in alto, a sinistra vi è un icona per terminare la partita 
 
 Una volta cliccata la carta scelta verremo indirizzati in una seconda schermata in cui è presente la carta domanda completata con la risposta da noi scelta. Oltre a questo vi sarà anche un numero che non è altro che l'ID della carta risposta scelta, che **dovrà essere comunicato** al giocatore che sta giocando il **[Master turn](#master-turn)**.
 
-In fondo alla pagina vi sono due bottoni con cui indicare se in quel turno si ha **vinto** o **perso**, l'obietivo ovviamente è rispondere nel modo più divertente, dunque solo chi avrà fatto ridere con la cacata più simpatica potrà gudagnarsi il turno. Rispondete responsabilmente.
+In fondo alla pagina vi sono due bottoni con cui indicare se in quel turno si ha **vinto** o **perso**, l'obietivo ovviamente è rispondere nel modo più divertente, dunque solo chi avrà fatto ridere con la cacata più simpatica potrà guadagnarsi il turno. Rispondete responsabilmente.
 
 <div align="center">
     <img src="readme_images/card_page.jpg" width=200>
 </div>
 
-Una volta premuto il tasto **Ho vinto** o **Ho perso**, a meno che non sia il nostro turno di giocare come Master, verremo riportati alla schermata di prima solo che ora i punti saranno cambiati, avremo una nuova carta domanda e la carta risposta utilizzata sarà stata sostituita da una nuova.
+Una volta premuto il tasto `Ho vinto` o `Ho perso`, a meno che non sia il nostro turno di giocare come Master, verremo riportati alla schermata di prima solo che ora i punti saranno cambiati, avremo una nuova carta domanda e la carta risposta utilizzata sarà stata sostituita da una nuova.
 
 ---
 
@@ -98,12 +98,12 @@ Nel caso la carta domanda necessiti di 2 carte completamento, considerando sempr
     <img src="readme_images/master_page_3.jpg" width=200>
 </div>
 
-Una volta eletta la carta più divertente non ci resta che premere il pulsante **Prossimo round** e passare al turno successivo. Ovviamente questo turno non viene conteggiato nel punteggio poiché si ha giocato come giudice.
+Una volta eletta la carta più divertente non ci resta che premere il pulsante `Prossimo round` e passare al turno successivo. Ovviamente questo turno non viene conteggiato nel punteggio poiché si ha giocato come giudice.
 
 
 
 ## Informazioni sul funzionamento
-Il gioco, basandosi su una semi-randomizzazione che utilizza un **seed** (il codice partita), per capirci come i mondi di Minecraft, permette di pescare per tutti le stesse carte domananda e a tempo stesso diverse carte risposta. Perciò richiede che tutti i giocatori si trovino nello stesso posto (come nel gico vero, solo che questo è gratis!) e usino lo stesso codice partita (seed).
+Il gioco, basandosi su una semi-randomizzazione che utilizza un **seed** (il codice partita), per capirci come i mondi di Minecraft, permette di pescare per tutti le stesse carte domananda e a tempo stesso diverse carte risposta. Perciò richiede che tutti i giocatori si trovino nello stesso posto (come nel gico vero, solo che questo è gratis!) e usino lo stesso seed.
 In quest'app c'è anche un easteregg🥚, buona fortuna a trovarlo.
 
 
@@ -136,7 +136,7 @@ Se si verificherà qualche problema durante l'installazione, apparirà un banner
 
 
 ## Download e Installazione
-Il file `apk` (usato da Android per le applicazioni) da scaricare lo puoi trovare nella cartella ``release_apk`` o eventualmente nell'ultimo **[release](https://github.com/ErosM04/Cards-Against-Humanity/releases/latest)** di quest repo.
-Una volta scaricato, per installarlo basta cliccarlo e il sistema operativo Android chiederà automaticamente di installarlo. Non essendo certificata da Play Store potreste ricevere un avviso di pericolo, ma l'app è perfettamete sicura, io sono una brava persona. 😉
+Il file `apk` (usato da Android per le applicazioni) da scaricare lo puoi trovare nell'ultimo **[release](https://github.com/ErosM04/Cards-Against-Humanity/releases/latest)** o nella cartella ``release_apk`` di quest repo.
+Una volta scaricato, per installarlo basta cliccare sul file e il sistema operativo Android chiederà automaticamente di installarlo. Non essendo certificata da Play Store potreste ricevere un avviso di potenziale pericolo, ma l'app è perfettamete sicura, io sono una brava persona. 😉
 
 **Buon divertimento!** 😃
