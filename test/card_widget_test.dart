@@ -231,7 +231,7 @@ void main() {
     expect(find.byType(CardIdBox), findsNWidgets(3));
     expect(find.text('7'), findsOneWidget);
     expect(find.text('42'), findsOneWidget);
-    expect(find.text('121, 557'), findsOneWidget);
+    expect(find.text('121 - 557'), findsOneWidget);
     expect(find.text('999'), findsNothing);
 
     final noIdCardTop = tester.getTopLeft(
@@ -278,6 +278,6 @@ void main() {
       (mainDec.border! as Border).top.color,
       equals(appTheme.colorScheme.primary),
     );
-    expect(tester.widget<Text>(find.text('121, 557')).style?.fontSize, lessThan(20.0));
+    expect(tester.widget<Text>(find.text('121 - 557')).style?.fontSize, lessThan(20.0));
   });
 }

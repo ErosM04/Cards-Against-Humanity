@@ -296,13 +296,13 @@ void main() {
       const MaterialApp(home: Scaffold(appBar: CustomAppBar())),
     );
     expect(find.text('Cards Against'), findsOneWidget);
-    expect(find.text('Humanity'), findsOneWidget);
+    expect(find.text('humanity'), findsOneWidget);
     expect(find.textContaining('/'), findsNothing);
 
     final badgeContainer = tester.widget<Container>(
       find
           .ancestor(
-            of: find.text('Humanity'),
+            of: find.text('humanity'),
             matching: find.byType(Container),
           )
           .first,
@@ -310,7 +310,7 @@ void main() {
     final decoration = badgeContainer.decoration! as BoxDecoration;
     final gradient = decoration.gradient! as LinearGradient;
     final primary = Theme.of(
-      tester.element(find.text('Humanity')),
+      tester.element(find.text('humanity')),
     ).colorScheme.primary;
     final topColor = Color.lerp(primary, Colors.black, 0.14)!;
     expect(gradient.begin, Alignment.bottomCenter);
