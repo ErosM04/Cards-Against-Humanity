@@ -1,18 +1,3 @@
 # TODO
-- [X] Moved update download to app folder and added update apk cleaning
-- [X] Improve update graphics
-- [X] Improve game data imput fields
-- [X] Master can only insert the allowed cards (check that are 1 from each player hand)
-- [X] Improve app version handling and fix version comparison bug
-- [X] Fix score in AppBar
-- [X] Improve Material 3 use (restiled buttons, text fields, appbar and card boxes, unite questions's whitespaces, move "Mostra carte" button)
-- [X] Make SnackBar width resize based on the text
-- [X] Generate a new keystore to sign the app
-- [X] Check Update failure fallbacks functionalities and graphics
-- [X] Add warning SnackBar for explicit content
-- [X] Restricted update check to boot only
-- [X] Lock landscape mode in small devices
-- [X] Modify the master page so that the second screen has the cards already completed
-- [X] Fix the app icon for latest Android versions
-- [X] Add a box to display the card ID inside the card borders
-- [ ] Verify text is centred in cards
+- [ ] Improve text center alignment in cards
+- [ ] Add Git LFS for apk file
